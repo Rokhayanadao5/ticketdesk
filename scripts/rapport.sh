@@ -3,8 +3,11 @@
 # Usage : ./scripts/rapport.sh <dossier>
 set -euo pipefail
 shopt -s nullglob
-
-DOSSIER="${1:?Usage : $0 <dossier>}"
+if [[ $# -ne 1 ]]; then
+    echo "Usage : $0 <dossier>" >&2
+    exit 2
+fi
+DOSSIER="$1"
 SORTIE="${TMPDIR:-/tmp}/rapport-$(date +%F).txt"
 
 cd -- "$DOSSIER" || exit 2
